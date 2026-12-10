@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pedido de Hormigón · Brisas de las Colinas 6</title>
+<style>body{margin:0;background:#0f1117;color:#94a3b8;font:15px 'Segoe UI',Arial,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center;padding:20px;box-sizing:border-box}a{color:#4f8ef7}</style>
+</head><body><div id="m">Cargando Pedido de Hormigón…</div>
+<script>
+/* Cargador: trae la página desde el Apps Script "Registro Pedidos Hormigón BC6" (Index.html) y la muestra aquí.
+   Así funciona aunque el navegador tenga varias cuentas de Google. Para cambiar la página se edita Index.html en el Apps Script. */
+var U = "https://script.google.com/macros/s/AKfycby3f_sA-R74gLB7HQAZHyCDz1M4409d4TAMuUNJX0tJnMIQ2N2Nv089_kP0aoxzSDcw/exec?token=colinas6-bp&pagina=1";
+function cargar(n) {
+  fetch(U + "&t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+    .then(function (h) { if (!/<html/i.test(h)) throw 0; document.open(); document.write(h); document.close(); })
+    .catch(function () {
+      if (n < 2) { setTimeout(function () { cargar(n + 1); }, 1500); return; }
+      document.getElementById("m").innerHTML = 'No se pudo cargar la página. Revisa la conexión y <a href="">vuelve a intentar</a>.';
+    });
+}
+cargar(0);
+</script>
+</body></html>
